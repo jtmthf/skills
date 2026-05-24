@@ -1,0 +1,45 @@
+{
+  "skill_name": "ddd-discovery",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm building a peer-to-peer equipment rental marketplace called 'GearShare'. People list their gear (cameras, power tools, camping equipment), set availability dates and prices. Renters browse listings, book items for specific dates, and pay through the platform. Owners get paid after the rental is completed. There's also a review system for both owners and renters, a dispute resolution process for damaged items, and insurance options. I want to model this domain using DDD and event storming. Walk me through it step by step.",
+      "expected_output": "A DDD discovery session that walks through event storming phases: identifies domain events (ItemListed, BookingRequested, PaymentCaptured, RentalCompleted, etc.), clusters them into bounded contexts (Listings, Bookings, Payments, Reviews, Disputes), identifies the core domain, models aggregates and their invariants, and produces a context map.",
+      "files": [],
+      "assertions": [
+        {"text": "Identifies at least 8 domain events in past tense (e.g. ItemListed, BookingRequested, PaymentCaptured)", "passed": null},
+        {"text": "Groups events into named bounded contexts (at least 4)", "passed": null},
+        {"text": "Produces at least one Mermaid diagram", "passed": null},
+        {"text": "Identifies a Core Domain among the bounded contexts", "passed": null},
+        {"text": "Models at least one aggregate with its invariants and behaviors", "passed": null},
+        {"text": "Produces a context map showing relationships between contexts", "passed": null}
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I have a project directory with a main orchestrator file at the root and several reference documents in a references/ subdirectory. There's also an evals/ directory with test cases. Let's pretend this is a software project and I want to understand what bounded contexts or domain modules might exist in it based on its file structure and how they relate. Can you explore the codebase and help me map out the current state? I just want to understand — not redesign anything.",
+      "expected_output": "An exploration of the project's directory structure, identification of candidate bounded contexts or modules based on file organization, a description of how these modules relate (coupling patterns), and a summary of the current state as a diagram or context map. Should stay in understand-only mode — no redesign proposals.",
+      "files": [],
+      "assertions": [
+        {"text": "Explores the directory structure (lists files/folders in the project)", "passed": null},
+        {"text": "Identifies candidate boundaries or modules based on the file organization", "passed": null},
+        {"text": "Produces a diagram or map of the current state (Mermaid or textual)", "passed": null},
+        {"text": "Discusses coupling or relationships between the identified modules", "passed": null},
+        {"text": "Does NOT propose a redesign or refactoring plan (stays in understand-only mode)", "passed": null}
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I'm building a hotel booking system. I have a Reservation aggregate that contains Room, Guest, DateRange, and PaymentDetails. One of my teammates says the aggregate is too big and we should break it up. Another says it's fine because all reservation data changes together. What's the right approach for designing aggregates in this case? How do I know where to draw the boundary?",
+      "expected_output": "Guidance on aggregate design principles: identifying invariants, keeping aggregates small, referencing other aggregates by identity only. Should address the specific tradeoffs in the Reservation scenario — what data truly must be consistent in one transaction vs what can be eventually consistent. Should reference Vernon's aggregate design rules. May ask clarifying questions about invariants before giving a recommendation.",
+      "files": [],
+      "assertions": [
+        {"text": "References Vernon's aggregate design rules or equivalent DDD principles", "passed": null},
+        {"text": "Addresses the specific Reservation/Room/Guest/PaymentDetails example directly", "passed": null},
+        {"text": "Explains the 'reference by identity' pattern for cross-aggregate references", "passed": null},
+        {"text": "Discusses tradeoffs and context (not just one absolute answer)", "passed": null},
+        {"text": "Addresses aggregate sizing and transactional boundaries", "passed": null}
+      ]
+    }
+  ]
+}

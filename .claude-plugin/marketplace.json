@@ -43,6 +43,13 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/graphite"]
+    },
+    {
+      "name": "ddd-discovery",
+      "description": "Facilitates DDD discovery sessions through structured event storming, bounded context mapping, and aggregate design. Interrogates domain experts one question at a time rather than inferring the model. Covers greenfield event storming and brownfield codebase reverse-engineering.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/ddd-discovery"]
     }
   ]
 }
