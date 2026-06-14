@@ -7,15 +7,11 @@ Skills are folders of instructions, scripts, and resources that Claude loads dyn
 ## Structure
 
 - [`skills/`](./skills): Individual skill implementations (each in its own subfolder with a `SKILL.md`)
-- [`template/`](./template): Starting point for new skills
 - [`.claude-plugin/`](./.claude-plugin): Plugin manifest for Claude Code
 
 ## Adding a Skill
 
-1. Copy `template/SKILL.md` into a new folder under `skills/`:
-   ```
-   skills/my-skill/SKILL.md
-   ```
+1. Use the `skill-creator` skill to scaffold a new skill folder under `skills/` — it sets up `SKILL.md` with valid frontmatter and the supporting structure (`references/`, `scripts/`, etc.). Just ask Claude to "create a new skill."
 2. Fill in the `name`, `description`, and instructions in the markdown body.
 3. Register the skill in `.claude-plugin/marketplace.json` under the appropriate plugin entry.
 
