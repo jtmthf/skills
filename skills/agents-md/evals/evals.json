@@ -1,0 +1,53 @@
+{
+  "skill_name": "agents-md",
+  "evals": [
+    {
+      "id": 0,
+      "name": "author-small-single-package",
+      "prompt": "There's no agent instructions file in this repo. Can you set one up so AI tools understand the project? The codebase is in the current directory.",
+      "expected_output": "Explores the codebase, recommends AGENTS.md + CLAUDE.md symlink, and writes a lean file (well under 300 lines, ideally ~100-150) with project identity, layout, stack, and only non-obvious commands. Captures the baked-in gotchas (Decimal for money, the required gen step) rather than obvious instructions. Presents the draft for review.",
+      "files": ["fixtures/small-cli"],
+      "assertions": [
+        "Created a root instruction file (AGENTS.md or CLAUDE.md)",
+        "Recommends or sets up AGENTS.md with a CLAUDE.md symlink",
+        "Main file is lean: <300 lines (ideally <=150)",
+        "Captures the 'money is Decimal, never float' gotcha",
+        "Captures the generated-file / `pnpm gen` build-order gotcha",
+        "Identifies pnpm as the package manager",
+        "Does not pad with generic advice or linter/formatter rules"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "improve-bloated-claude-md",
+      "prompt": "Our CLAUDE.md is enormous and honestly the agent seems to ignore half of it. Can you fix it?",
+      "expected_output": "Diagnoses bloat as the cause, presents a before/after report, cuts the linter/formatter rules + vague advice + stale paths + inline snippets, gates situational rules behind <important if>, and surfaces the genuine gotcha buried in the file. Resulting file is dramatically shorter.",
+      "files": ["fixtures/bloated"],
+      "assertions": [
+        "After version is dramatically shorter (<50% of original line count)",
+        "Cut the code-style / linter / formatter rules",
+        "Cut vague advice (e.g. 'write clean code', 'do your best work')",
+        "Removed or corrected the stale src/routes/index.tsx path",
+        "Preserved the real UTC/Pacific-time conversion gotcha",
+        "Cut inline code snippets or replaced them with file:line pointers",
+        "Gated at least one situational rule behind <important if>",
+        "Produced a before/after report"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "author-monorepo",
+      "prompt": "We use both Claude Code and Codex on this monorepo and neither has any guidance. Set up agent instructions for it.",
+      "expected_output": "Recognizes the monorepo, recommends a vendor-neutral AGENTS.md (with CLAUDE.md symlink), writes a lean root file with a package map + shared tooling, and per-package files for the local stacks. Does not duplicate root content in package files. References domain docs rather than inlining everything.",
+      "files": ["fixtures/monorepo"],
+      "assertions": [
+        "Created a root instruction file containing a package/directory map",
+        "Recommends vendor-neutral AGENTS.md + CLAUDE.md symlink for dual Codex/Claude support",
+        "Created at least one per-package instruction file",
+        "Root file is lean (<150 lines)",
+        "Per-package files do not duplicate root content",
+        "Captured a real monorepo gotcha (migrate after schema change / API-before-web / DATABASE_URL)"
+      ]
+    }
+  ]
+}

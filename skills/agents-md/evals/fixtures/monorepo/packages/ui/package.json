@@ -1,0 +1,11 @@
+{
+  "name": "@shipyard/ui",
+  "version": "0.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts",
+    "test": "vitest run"
+  },
+  "dependencies": { "react": "^18.3.0" }
+}

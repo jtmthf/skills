@@ -50,6 +50,13 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/ddd-discovery"]
+    },
+    {
+      "name": "agents-md",
+      "description": "Authors and improves AGENTS.md / CLAUDE.md agent-instruction files. Vendor-neutral (AGENTS.md standard + CLAUDE.md symlinks). Explores a codebase to write a lean, high-signal file from scratch, or audits an existing one to cut bloat, add hidden gotchas, and restructure with conditional gating and progressive disclosure. Encodes research on instruction budgets, discovery hierarchy, measurable patterns, and monorepo layouts.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/agents-md"]
     }
   ]
 }
