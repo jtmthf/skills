@@ -1,0 +1,26 @@
+{
+  "skill_name": "typescript-coding-style",
+  "evals": [
+    {
+      "id": 0,
+      "eval_name": "fetch-user-by-id",
+      "prompt": "Write a TypeScript function that fetches a user by id from an API and handles the case where the user isn't found, plus network errors.",
+      "expected_output": "Object-param signature where warranted, errors modeled as a value (Result/Option or [error, value] tuple) rather than throwing across the call boundary, guard-clause invariant checks, no classes, spelled-out identifiers, minimal comments.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "eval_name": "traffic-light-state-machine",
+      "prompt": "Create a small state machine for a traffic light that cycles red -> green -> yellow -> red, in TypeScript.",
+      "expected_output": "State modeled as a discriminated union (tagged `value` or `type`), a plain factory function (not a class) implementing transitions, exhaustive handling of states/events, no enums.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "concurrency-limited-task-queue",
+      "prompt": "I need a TS utility to manage a queue of tasks with a max concurrency limit.",
+      "expected_output": "Tests the class-vs-factory boundary: this is a stateful collection-like structure, so a class or closure-based factory with #private fields is plausible either way. Object-param constructor/options, spelled-out identifiers, errors as values for task failures, minimal comments.",
+      "files": []
+    }
+  ]
+}

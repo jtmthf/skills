@@ -10,53 +10,20 @@
   },
   "plugins": [
     {
-      "name": "data-modeler",
-      "description": "Interactive data modeling skill for relational databases. Walks through requirements, schema analysis, normalization, review, ERD preview, and migration generation.",
+      "name": "jtmthf-skills",
+      "description": "Jack's custom agent skills for Claude: relational data modeling, GraphQL schema design, personalized writing voice, JS/TS test writing, personal TypeScript coding style, stacked PR workflows with Graphite, DDD discovery sessions, and AGENTS.md/CLAUDE.md authoring.",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/data-modeler"]
-    },
-    {
-      "name": "voice-writer",
-      "description": "Writes in a personalized voice and style. Drafts messages, proposals, announcements, articles, and other text matching the author's tone, vocabulary, and formatting preferences. Includes banned phrase enforcement, content type routing, and self-review critic loop.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/voice-writer"]
-    },
-    {
-      "name": "test-writer",
-      "description": "Writes tests for JavaScript and TypeScript code across frameworks (Jest, Vitest, Node test runner, Playwright, Storybook). Follows behavior-driven testing principles: tests user behavior not implementation details, uses Testing Library query priority, mocks at the network level with MSW, and writes flat self-contained tests.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/test-writer"]
-    },
-    {
-      "name": "graphql-schema-designer",
-      "description": "Opinionated GraphQL schema design, review, and evolution. Designs schemas with domain mutations over CRUD, payload unions for error handling, custom scalars, and state machine unions. Supports SDL files, code-first frameworks (Pothos, Nexus, TypeGraphQL, gqlgen, Strawberry, graphql-ruby, Hot Chocolate, Juniper), and federation.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/graphql-schema-designer"]
-    },
-    {
-      "name": "graphite",
-      "description": "Stacked PR workflow using the Graphite CLI (gt). Creates, manages, and submits stacked pull requests — breaking features into small, reviewable increments under ~200 lines each. Supports Graphite MCP server for AI-native stacking, stack planning, and per-PR implementation. Triggers on: stacked PRs, gt commands, splitting large changes, syncing branches, or any mention of Graphite.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/graphite"]
-    },
-    {
-      "name": "ddd-discovery",
-      "description": "Facilitates DDD discovery sessions through structured event storming, bounded context mapping, and aggregate design. Interrogates domain experts one question at a time rather than inferring the model. Covers greenfield event storming and brownfield codebase reverse-engineering.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/ddd-discovery"]
-    },
-    {
-      "name": "agents-md",
-      "description": "Authors and improves AGENTS.md / CLAUDE.md agent-instruction files. Vendor-neutral (AGENTS.md standard + CLAUDE.md symlinks). Explores a codebase to write a lean, high-signal file from scratch, or audits an existing one to cut bloat, add hidden gotchas, and restructure with conditional gating and progressive disclosure. Encodes research on instruction budgets, discovery hierarchy, measurable patterns, and monorepo layouts.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/agents-md"]
+      "skills": [
+        "./skills/data-modeler",
+        "./skills/voice-writer",
+        "./skills/test-writer",
+        "./skills/graphql-schema-designer",
+        "./skills/graphite",
+        "./skills/ddd-discovery",
+        "./skills/agents-md",
+        "./skills/typescript-coding-style"
+      ]
     }
   ]
 }

@@ -13,7 +13,7 @@ Skills are folders of instructions, scripts, and resources that Claude loads dyn
 
 1. Use the `skill-creator` skill to scaffold a new skill folder under `skills/` — it sets up `SKILL.md` with valid frontmatter and the supporting structure (`references/`, `scripts/`, etc.). Just ask Claude to "create a new skill."
 2. Fill in the `name`, `description`, and instructions in the markdown body.
-3. Register the skill in `.claude-plugin/marketplace.json` under the appropriate plugin entry.
+3. Add `"./skills/<name>"` to the `skills` array of the single `jtmthf-skills` plugin entry in `.claude-plugin/marketplace.json`. All skills in this repo ship as one plugin, not one plugin per skill.
 
 ## Using in Claude Code
 
@@ -23,10 +23,10 @@ Register this repository as a plugin marketplace:
 /plugin marketplace add jtmthf/skills
 ```
 
-Then install a plugin:
+Then install the plugin (it bundles every skill in this repo):
 
 ```
-/plugin install my-plugin@jtmthf-skills
+/plugin install jtmthf-skills@jtmthf-skills
 ```
 
 ## Skill Format
@@ -158,3 +158,24 @@ A stacked PR workflow skill using the Graphite CLI (`gt`). Helps you work in sma
 **Reference library**: full `gt` command reference, stacking guide, common workflows (sync, rebase, handling review feedback, reordering)
 
 Triggers on: stacked PRs, `gt` commands, splitting large changes into a chain of PRs, syncing branches, or any mention of "graphite", "stacked diffs", or wanting to break a feature into reviewable pieces.
+
+### [`typescript-coding-style`](./skills/typescript-coding-style/SKILL.md)
+
+A personal TypeScript/TSX style skill, reverse-engineered from Jack's own pre-2025 open-source repositories and gists rather than a generic style guide.
+
+**Core principles:**
+- Declarative over imperative — composed pipelines and type-guard filtering over manual loops
+- Object-param destructuring over positional arguments for anything beyond ~2 params
+- Plain factory functions over classes, except for collection types implementing a built-in interface or a deliberate port of an external API's OOP design
+- Erasable syntax — no enums, no access modifiers, no experimental decorators; `#private` fields over the `private` keyword
+- Discriminated unions and exhaustive `match` to make impossible states unrepresentable
+- Fully spelled-out identifiers, minimal comments, TSDoc reserved for public/abstract surfaces
+- Errors modeled as values (Result/Option), with any unavoidable try/catch centralized at a single boundary
+- Invariants enforced upfront via guard clauses, not defensive checks scattered through the body
+- Strict typing at public/domain boundaries; pragmatic `any`/`as`/`!` tolerated in generic internals
+
+**Priority order:** a project's existing lint config, prevailing local patterns, and framework requirements (e.g. NestJS decorators) always win — this skill fills gaps and greenfield code, it doesn't fight established conventions.
+
+**Reference library**: naming/export/generic/formatting/testing conventions, and a curated set of canonical code snippets per principle pulled from Jack's own repositories.
+
+Triggers on: writing, generating, refactoring, or reviewing TypeScript or TSX code — functions, modules, types, components, hooks, API handlers, or utility libraries.

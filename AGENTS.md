@@ -5,14 +5,14 @@ A collection of agent skills for Claude, published as the Claude Code plugin mar
 ## Layout
 
 - `skills/<name>/` — one skill per folder. `SKILL.md` (frontmatter + body) is the only required file. Optional siblings: `references/` (depth loaded on demand), `agents/` (subagent prompts), `scripts/`, `evals/` (`evals.json` + fixtures).
-- `.claude-plugin/marketplace.json` — marketplace manifest; every skill is also registered here as a plugin entry.
+- `.claude-plugin/marketplace.json` — marketplace manifest with a single plugin (`jtmthf-skills`) whose `skills` array lists every skill folder. All skills ship as one plugin, not one plugin per skill.
 - `.agents/skills/` — vendored third-party skills (the AGENTS-standard dir); `.claude/skills/` symlinks into it.
 - `README.md` — human-facing skill catalog.
 
 ## Adding a skill (two places, both required)
 
 1. Create `skills/<name>/SKILL.md` — scaffold with the `skill-creator` skill, or copy an existing skill's shape.
-2. Add a matching plugin entry to `.claude-plugin/marketplace.json` (`name`, `description`, `"source": "./"`, `"skills": ["./skills/<name>"]`). A skill not listed here will not install.
+2. Add `"./skills/<name>"` to the `skills` array of the single `jtmthf-skills` plugin entry in `.claude-plugin/marketplace.json`. A skill not listed there will not install.
 
 Update the `README.md` catalog too for user-facing additions.
 
