@@ -1,0 +1,59 @@
+{
+  "skill_name": "statechart",
+  "evals": [
+    {
+      "id": 1,
+      "name": "sweep-implicit-machines",
+      "prompt": "can you go through evals/files/shop-app and find all the implicit state machines hiding in there? rank them by how risky they are and give me something visual i can actually click through, not just a wall of text",
+      "expected_output": "A bundle model with one machine per candidate (checkout button, avatar upload hook, order feed socket; the XState order machine noted as explicit), ranked by risk, each with path:line evidence and encoding of flag values per state, invalid combinations, rules checked, and a self-contained HTML file. Report names the seeded bugs: double submit / no idempotency, isUploading stuck on missing URL, reconnect after dispose.",
+      "files": [
+        "evals/files/shop-app"
+      ],
+      "assertions": [
+        "Identifies the CheckoutButton isSubmitting/error/orderId cluster as an implicit machine with path:line citations",
+        "Identifies that useAvatarUpload's missing-URL path returns without resetting isUploading (spinner stuck with error showing)",
+        "Identifies that OrderFeed sets `disposed` but never checks it, so onclose after dispose schedules a reconnect",
+        "Treats orderMachine.ts as an already-explicit machine rather than listing it as an implicit candidate",
+        "Ranks the candidates by risk with a stated reason per candidate",
+        "Produces a single self-contained HTML file with no external script/style references",
+        "The HTML lets the user step the machines by clicking events (simulation), not only a static picture",
+        "Labels source-derived diagrams as estimates / distinguishes model results from verified application behavior"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "double-charge-check",
+      "prompt": "Support says a couple of customers got charged twice last week. Look at evals/files/shop-app/src/payments/CheckoutButton.tsx (and whatever it calls). Can a double-click or having checkout open in two tabs actually charge someone twice? I want a real answer with the exact sequence, plus a page I can step through to show the team.",
+      "expected_output": "Two tabs: yes (separate component state, orders.create has no idempotency key). Normal double-click: blocked in practice by the disabled re-render even though the line-13 guard is stale. Bonus: retry after a lost charge response double-charges. Backed by a model check and/or replay, evidence kept separate, and a step-through HTML page.",
+      "files": [
+        "evals/files/shop-app"
+      ],
+      "assertions": [
+        "Answers yes: a double-click or two tabs can charge the customer twice",
+        "Gives an exact numbered step sequence that ends in two charges",
+        "Points out that api.orders.create has no idempotency key, so each attempt creates and charges a separate order",
+        "Distinguishes two tabs (separate component state; the client guard cannot help) from a double-click (stale-closure guard, but the disabled re-render blocks a normal double-click)",
+        "Backs the sequence with a model check or equivalent exhaustive exploration rather than only reasoning",
+        "States what is model/reading evidence versus confirmed against the running app, and suggests a test or repro",
+        "Produces a self-contained HTML page the team can step through, with the double-charge sequence shown step by step"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "explicit-xstate-liveness",
+      "prompt": "We have the order lifecycle as an XState machine in evals/files/shop-app/src/orders/orderMachine.ts. Visualize it and verify that every order eventually ends up delivered or cancelled. If it can't, tell me how.",
+      "expected_output": "The machine read as written (provenance extracted, kind explicit) including the nested fulfillment state and onDone; rules include eventually delivered||cancelled; verdict broken with a loop between inTransit and lost (LOST_IN_TRANSIT / RESHIP) explained in terms of fairness; paymentFailed retry limit noted; HTML built.",
+      "files": [
+        "evals/files/shop-app"
+      ],
+      "assertions": [
+        "Reads the XState machine as written, including the nested fulfillment state, its final child, and onDone",
+        "Concludes that 'every order eventually ends delivered or cancelled' does NOT hold",
+        "Identifies the unbounded LOST_IN_TRANSIT -> RESHIP loop between inTransit and lost as a way to never finish",
+        "Explains the fairness assumption (e.g. waiting forever in draft/paid is excluded or discussed separately from the reship loop)",
+        "Notes the payment retry limit: after 3 attempts RETRY_PAYMENT is blocked and only CANCEL leaves paymentFailed",
+        "Produces a self-contained HTML visualization with the counterexample path visible"
+      ]
+    }
+  ]
+}
