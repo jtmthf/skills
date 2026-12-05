@@ -64,6 +64,20 @@ An interactive agent skill for relational database schema design and migration. 
 
 Triggers on: database modeling, schema design, adding tables/relationships, planning migrations, ERD creation, or any discussion of entities, foreign keys, or normalization.
 
+### [`statechart`](./skills/statechart/SKILL.md)
+
+Finds, draws, simulates, and model-checks state machines, both implicit ones hiding in code (flag clusters, status strings, nullable handles) and explicit ones (XState, reducers, enums, TLC state graphs), and renders them as a **single self-contained HTML file** that works offline. No hosted service, account, or MCP server.
+
+The generated app lays out nested and parallel states with ELK, lights the current state as you click events, replays named scenarios, runs every rule in the page, draws counterexample paths step by step (loops dashed), and links each state and transition to `path:line` evidence. It also shows, for implicit machines, which variable values spell each state and which combinations no state accounts for.
+
+**CLI** (`scripts/statechart.mjs`, Node 18+, no dependencies): `validate`, `check` (safety, reachability, liveness under weak fairness, dead ends), `build`, `compare` (did the fix fix it), `mermaid`, `xstate`, `import-dot` (TLC `-dump dot` → statechart, with a plain-English view).
+
+**Workflows**: draw a flow, sweep a repo for implicit machines (inventory → trace → rank → bundle), check guarantees, check a fix, review a diff, make a machine explicit in whatever form the project already uses (union + transition function, reducer, enum, or XState when present).
+
+Combines ideas from [pstack's `/statechart`](https://github.com/backnotprop/pstack/tree/main/skills/statechart) (reader-language views, bug marks, TLC graphs) and [Stately's skill](https://github.com/statelyai/skills/tree/main/skills/stately) (implicit-machine discovery, rule kinds, evidence discipline). Vendors [elkjs](https://github.com/kieler/elkjs) (EPL-2.0) for layout.
+
+Triggers on: visualizing a flow or lifecycle, "find the implicit state machines", impossible flag combinations, stuck spinners, double submits, deadlock/liveness checks, "does my fix fix it", making flags explicit, XState visualizer, TLC state graphs.
+
 ### [`voice-writer`](./skills/voice-writer/SKILL.md)
 
 A personalized writing voice skill that drafts text matching your tone, vocabulary, and formatting preferences. Ships configured for a specific author but is designed to be customized.

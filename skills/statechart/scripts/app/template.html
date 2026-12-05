@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="statechart skill">
+<title>__TITLE__</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="rail" id="rail" aria-label="Machines">
+    <div class="rail-head">
+      <h1 class="bundle-title" id="bundle-title"></h1>
+      <p class="bundle-scope" id="bundle-scope"></p>
+      <label class="search">
+        <span class="visually-hidden">Filter machines</span>
+        <input id="search" type="search" placeholder="Filter machines" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+    <ol class="machine-list" id="machine-list"></ol>
+  </aside>
+
+  <main class="stage">
+    <header class="bar">
+      <button class="icon-btn rail-toggle" id="rail-toggle" type="button" aria-controls="rail" aria-expanded="false" title="Show machines">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+        <span class="visually-hidden">Show machines</span>
+      </button>
+      <div class="bar-title">
+        <div class="title-line">
+          <h2 id="machine-title"></h2>
+          <span class="chip" id="provenance"></span>
+        </div>
+        <p class="summary" id="machine-summary"></p>
+        <button type="button" class="more-btn" id="summary-more" aria-expanded="false" hidden>More</button>
+      </div>
+      <div class="tools" role="toolbar" aria-label="Diagram">
+        <div class="seg" role="group" aria-label="Direction">
+          <button type="button" class="seg-btn" data-dir="RIGHT" aria-pressed="true" title="Lay out left to right">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h12M11 6l4 4-4 4"/></svg><span class="visually-hidden">Left to right</span>
+          </button>
+          <button type="button" class="seg-btn" data-dir="DOWN" aria-pressed="false" title="Lay out top to bottom">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v12M6 11l4 4 4-4"/></svg><span class="visually-hidden">Top to bottom</span>
+          </button>
+        </div>
+        <button type="button" class="icon-btn" id="zoom-out" title="Zoom out (−)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg><span class="visually-hidden">Zoom out</span></button>
+        <button type="button" class="icon-btn" id="zoom-in" title="Zoom in (+)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M10 5v10"/></svg><span class="visually-hidden">Zoom in</span></button>
+        <button type="button" class="text-btn" id="fit" title="Fit diagram (F)">Fit</button>
+        <div class="menu-wrap">
+          <button type="button" class="text-btn" id="export-btn" aria-haspopup="menu" aria-expanded="false">Export</button>
+          <div class="menu" id="export-menu" role="menu" hidden>
+            <button type="button" role="menuitem" data-export="xstate">Copy XState config</button>
+            <button type="button" role="menuitem" data-export="mermaid">Copy Mermaid</button>
+            <button type="button" role="menuitem" data-export="svg">Download SVG</button>
+            <button type="button" role="menuitem" data-export="json">Download model JSON</button>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="theme" title="Switch light or dark panel">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="M10 4.5v11" /><path d="M10 4.5a5.5 5.5 0 0 1 0 11z" class="fill"/></svg>
+          <span class="visually-hidden">Switch theme</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="canvas" id="canvas" tabindex="0" aria-label="State diagram. Drag to pan, Ctrl or ⌘ with scroll to zoom.">
+      <svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="machine-title">
+        <g id="viewport"></g>
+      </svg>
+      <div class="canvas-status" id="canvas-status" role="status"></div>
+      <ul class="legend" id="legend" aria-label="Key"></ul>
+    </div>
+
+    <footer class="route" id="route" aria-label="Route">
+      <div class="route-controls">
+        <button type="button" class="icon-btn" id="route-back" title="Step back ([)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg><span class="visually-hidden">Step back</span></button>
+        <button type="button" class="icon-btn" id="route-fwd" title="Step forward (])"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg><span class="visually-hidden">Step forward</span></button>
+        <button type="button" class="text-btn" id="route-reset" title="Return to the start (R)">Reset</button>
+      </div>
+      <div class="route-caption" id="route-caption"></div>
+      <ol class="route-steps" id="route-steps"></ol>
+    </footer>
+  </main>
+
+  <section class="inspector" id="inspector" aria-label="Inspector">
+    <nav class="tabs" role="tablist" id="tabs"></nav>
+    <div class="panel" id="panel" role="tabpanel"></div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="application/json" id="model-data">__DATA__</script>
+<script>/*__ELK__*/</script>
+<script>/*__ENGINE__*/</script>
+<script>/*__APP__*/</script>
+</body>
+</html>

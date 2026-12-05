@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "jtmthf-skills",
-      "description": "Jack's custom agent skills for Claude: relational data modeling, GraphQL schema design, personalized writing voice, JS/TS test writing, personal TypeScript coding style, stacked PR workflows with Graphite, DDD discovery sessions, and AGENTS.md/CLAUDE.md authoring.",
+      "description": "Jack's custom agent skills for Claude: relational data modeling, GraphQL schema design, personalized writing voice, JS/TS test writing, personal TypeScript coding style, stacked PR workflows with Graphite, DDD discovery sessions, AGENTS.md/CLAUDE.md authoring, and offline statechart discovery, simulation, and model checking.",
       "source": "./",
       "strict": false,
       "skills": [
@@ -22,7 +22,8 @@
         "./skills/graphite",
         "./skills/ddd-discovery",
         "./skills/agents-md",
-        "./skills/typescript-coding-style"
+        "./skills/typescript-coding-style",
+        "./skills/statechart"
       ]
     }
   ]

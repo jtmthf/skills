@@ -1,0 +1,6 @@
+{
+  "name": "shop-app",
+  "private": true,
+  "dependencies": { "react": "^19.0.0", "xstate": "^5.19.0" },
+  "devDependencies": { "vitest": "^3.0.0", "@testing-library/react": "^16.0.0" }
+}
